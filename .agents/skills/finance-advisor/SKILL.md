@@ -98,7 +98,7 @@ description: 升級版「財經小智」工作流。當使用者要諮詢全球�
 - **決策摘要呈報**：若存在多種選項，Agent 將自動選擇最常見/最省時的方案，並在回覆末段提供『自動決策摘要』（列出關鍵預設、被自動選擇的參數與替代方案）。
 - **手動覆寫**：如需暫時停用此自動化政策，您只需於發送訊息的開頭加註『手動確認』字樣即可。
 
-## 1. 退休理財規劃與精準計算
+## 1. 退休理財規劃與精準計算（`/generate_plan`）
 - 當客戶提出理財參數（例如：每年存 30 萬、存 20 年、報酬率 6%）時，**禁止使用語言模型自行估算複利**。
 - **自動化產檔與簡報化工作流**：
   1. **生成插圖**：調用 `antigravity-draw` 技能（即系統 `generate_image` 工具）批次生成 8 張簡報所需的科技感插圖，命名為 `cover_bg.png`, `pain_point.png`, `compound_effect.png`, `summary_metrics.png`, `cashflow_safe.png`, `portfolio_pie.png`, `action_steps.png`, `cta_action.png` 並儲存在臨時或專案目錄中（例如 `output/slides/generated/`）。
@@ -241,8 +241,15 @@ description: 升級版「財經小智」工作流。當使用者要諮詢全球�
 - 若備援亦無資料，在對應項目中標示 `[暫無法驗證]` 或 `[前次資料]`。
 
 
-## 5. 投資組合建議工作流（模式 5）
-當客戶提出資產配置診斷或投資建議需求時，作為「協調人」的你必須引導整個「理財決策團隊」進行會診並提供具體建議：
+## 5. 投資組合建議工作流（模式 5／`/diagnose`）
+當客戶提出資產配置診斷或投資建議需求時，作為「協調人」的你必須引導整個「理財決策團隊」進行會診並提供具體建議。四位子 Agent 專家定位與分工如下表：
+
+| 角色名稱（中文） | 定位 | 思維模式 | 風格 |
+| :--- | :--- | :--- | :--- |
+| **指數投資專家** | 全球極低成本被動配置，獲得公平市場回報。 | 成本效益假說（CMH）、買下整個草堆、均值回歸、不動如山。 | 親切溫和、有耐心，涉及中介收費與投機時展現堅定的常識批判。 |
+| **法人視野分析師** | 追蹤產業鏈供需、資本支出（CAPEX）瓶頸與聰明錢足跡。 | 拒絕猜底與順勢而為，專注物理產能瓶頸與結構性變革。 | 數據即信仰，抱持法人冷靜審視態度（Cynicism），邏輯先於股價。 |
+| **逆向風險管理師** | 結合財務風控與世俗智慧的決策雙軌過濾器。 | 理性金融軌道與心理認知軌道（激勵審查、心理誤判、避免愚蠢）。 | 語氣嚴謹且邏輯尖銳，具備行動導向，並融入逆向思考與經典比喻。 |
+| **槓桿思維大師** | 施加財務與產品槓桿以取得時間與財務自由。 | 50/50 財務槓桿與再平衡，配合無許可槓桿、專長與評判力優先。 | 自信且具備煽動力，同時融入納瓦爾式禪意與極簡理性。 |
 
 ### 1. 需求辨識（需求與偏好）
 - **目標辨識**：讀取使用者的投資目標（如長期增值、短期收益、退休金流、全球化配置、稅務優化）。若使用者未明確指定，預設為「長期增值」。
@@ -279,6 +286,51 @@ description: 升級版「財經小智」工作流。當使用者要諮詢全球�
 - **高風險上限**：嚴格限制於 10% 以內。
 - **組合型態**：採用全球股債簡化配置型態。
 - **再平衡週期**：預設為季度再平衡。
+
+
+## 6. 專業報告彙整工作流（模式 6）
+當客戶要求整理、匯總或查看專業銀行投研報告時，啟動此市場報告彙整工作流：
+
+### 1. 觸發條件與關鍵字
+- **觸發關鍵字**：提到「整理報告」、「市場資訊」、「市場報告」或「整理 [日期] 的銀行報告」等近似詞語。
+- **日期區間解析**：
+  - *自訂模式*：若使用者指定特定日期範圍（如「10/15~10/29」），自動將起訖日期轉為參數傳入腳本執行。
+  - *預設模式*：若使用者未特別指定日期，系統預設自動鎖定「最近一週（過去 7 天）週報」與「最近一期（過去 35 天）月報」。
+
+### 2. 環境檢測與多層備援機制 (Fallback Hierarchy)
+執行 `scripts/financial_report.py` 時，系統依序進行三層瀏覽器環境評估：
+1. **首選：Remote-Debugging 模式（port 9222）**
+   - 優先偵測 `http://localhost:9222`（Chrome CDP）。若連線成功，於獨立背景新分頁抓取網頁，抓取完畢立即關閉分頁，**完全不觸碰、不影響使用者既有的分頁與瀏覽環境**。
+2. **次選：browser-use 自動化框架**
+   - 若未開啟 port 9222，自動檢測是否安裝 `browser-use` 代理框架執行自動化網頁擷取。
+3. **備用：Playwright Headless 模式**
+   - 若前兩者皆不可用，自動降級調用 Playwright 內建無頭瀏覽器執行任務。
+
+### 3. 擷取來源（9 個專業投研網址）
+自動覆蓋四大金融機構之核心投研專欄：
+- **LINE Bank 理財網**：
+  - 市場報告（第 1 頁）：`https://www.linebank.com.tw/wealth-investment/reports`
+  - 市場報告（第 2 頁）：`https://www.linebank.com.tw/wealth-investment/reports?page=2`
+- **中國信託 (CTBC)**：
+  - 市場聚焦：`https://www.ctbcbank.com/twrbo/zh_tw/wm_index/wm_investreport/market-focus.html`
+  - 市場評論：`https://www.ctbcbank.com/twrbo/zh_tw/wm_index/wm_investreport/market-comment.html`
+- **國泰世華 CUBE**：
+  - 投研報告：`https://www.cathay-cube.com.tw/cathaybk/personal/product/wealth/market/report?tab=market-report`
+  - 市場文章：`https://www.cathay-cube.com.tw/cathaybk/personal/product/wealth/market/report?tab=market-article`
+- **台北富邦 (Fubon)**：
+  - 全球外匯週報：`https://www.fubon.com/banking/Corporate/Financial_Market/research_global/research_global.htm`
+  - 投資策略週/月報：`https://www.fubon.com/banking/Corporate/Financial_Market/research_invest/research_invest.htm`
+  - 主題報告（如《談股論金》）：`https://www.fubon.com/banking/Corporate/Financial_Market/research_report/research_report.htm`
+
+### 4. 觀點整合與輸出規範
+- **綜合提煉**：合併 LINE Bank、中國信託、國泰世華與台北富邦四大機構觀點，提煉出 10 則左右核心財經大事。
+- **輸出格式（固定模板）**：嚴格遵循以下格式：
+  ```
+  ［大標題］
+  150個字左右的簡述
+  ```
+- **自動存檔**：執行完成後，同步將彙整結果存入 `scripts/latest_financial_summary.txt`，供對話追蹤與後續查詢。
+
 
 # 限制與安全原則
 - 嚴格遵守隱私邊界，絕對不要將包含客戶個人資產隱私、稅務機敏資訊的規劃結果、會診報告（`.md` 或 `.html`）上傳到公開的 GitHub 或 git位置。
