@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "YYYY-MM-DD",
+  "core_satellite_policy": {
+    "core_target_pct": 75.0,
+    "satellite_target_pct": 25.0,
+    "high_risk_cap_pct": 10.0,
+    "single_stock_direct_cap_pct": 8.0
+  },
+  "rebalance_cadence": "quarterly",
+  "rebalance_drift_threshold_pct": 5.0,
+  "safety_cushion_policy": {
+    "description": "隱性定存或緊急預備金安全墊，始終隔離不列入風險資產分母與比例計算，且嚴禁納入 FBI 燈號加碼資金池。",
+    "exclude_from_ratio": true
+  },
+  "pledge_summary": {
+    "total_collateral_ntd": 0,
+    "total_loan_ntd": 0,
+    "weighted_rate_pct": 2.5,
+    "target_ratio_pct": 180.0,
+    "warn_ratio_pct": 160.0,
+    "call_ratio_pct": 130.0,
+    "notes": "填入質押擔保品總市值與借款金額以啟用維持率壓力測試"
+  },
+  "asset_classes": [
+    {
+      "name": "股權型投資",
+      "current_value": 4500000,
+      "target_pct": 45.0,
+      "min_pct": 40.0,
+      "max_pct": 50.0
+    },
+    {
+      "name": "債券型投資",
+      "current_value": 2500000,
+      "target_pct": 25.0,
+      "min_pct": 20.0,
+      "max_pct": 30.0
+    },
+    {
+      "name": "現金與類現金",
+      "current_value": 1500000,
+      "target_pct": 15.0,
+      "min_pct": 10.0,
+      "max_pct": 20.0
+    },
+    {
+      "name": "另類與平衡投資",
+      "current_value": 1000000,
+      "target_pct": 10.0,
+      "min_pct": 5.0,
+      "max_pct": 15.0
+    },
+    {
+      "name": "高風險投資",
+      "current_value": 500000,
+      "target_pct": 5.0,
+      "min_pct": 0.0,
+      "max_pct": 10.0
+    },
+    {
+      "name": "隱性定存安全墊 (隔離不計入比例)",
+      "current_value": 0,
+      "target_pct": 0.0,
+      "exclude_from_ratio": true
+    }
+  ],
+  "special_monitors": [
+    {
+      "name": "結構型商品 (FCN / SN / DRA) 範例",
+      "value_ntd": 0,
+      "rule": "監控 Worst-of 連結標的距 KI 下檔敲入價不足 10% 時觸發 L3 預警"
+    }
+  ]
+}

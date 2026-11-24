@@ -10,23 +10,8 @@ from PIL import Image
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-def calculate_projection(savings, rate, duration):
-    """計算複利成長明細"""
-    r = rate / 100.0
-    balance = 0
-    records = []
-    
-    for year in range(1, duration + 1):
-        interest = balance * r
-        balance = (balance + savings) * (1 + r)
-        records.append({
-            "year": year,
-            "savings": savings,
-            "interest": interest,
-            "balance": balance
-        })
-        
-    return balance, records
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from financial_calc import calculate_projection
 
 def get_image_base64(images_dir, name, is_full_bleed=False):
     """尋找圖片，縮放壓縮並轉換為 Base64 Data URI"""
@@ -60,16 +45,20 @@ def get_image_base64(images_dir, name, is_full_bleed=False):
 def main():
     parser = argparse.ArgumentParser(description="全球資產配置與退休理財規劃互動簡報編譯工具")
     parser.add_argument("--client", default="測試客戶", help="客戶姓名")
+    parser.add_argument("--principal", type=float, default=0.0, help="期初既有本金")
     parser.add_argument("--savings", type=float, default=300000.0, help="每年固定儲蓄金額")
     parser.add_argument("--rate", type=float, default=6.0, help="預期年化報酬率(%%)")
+    parser.add_argument("--inflation", type=float, default=0.0, help="預期年通膨率(%%)")
     parser.add_argument("--duration", type=int, default=20, help="規劃期程(年)")
     parser.add_argument("--images_dir", required=True, help="含有簡報插圖的目錄路徑")
     parser.add_argument("--out", required=True, help="輸出簡報 HTML 檔案路徑")
     
     args = parser.parse_args()
     
-    # 1. 執行精確複利計算
-    final_balance, records = calculate_projection(args.savings, args.rate, args.duration)
+    # 1. 執行精確複利計算（共用 financial_calc 引擎）
+    final_balance, records = calculate_projection(
+        args.savings, args.rate, args.duration, args.principal, args.inflation
+    )
     annual_drawdown = final_balance * 0.04
     monthly_drawdown = annual_drawdown / 12.0
     
@@ -507,7 +496,7 @@ def main():
                     <h2 class="title">期末資產總額<br><span>NT$ {final_balance:,.0f} 元</span></h2>
                     <div class="big-number-box">
                         <div class="big-number">{final_balance:,.0f} 元</div>
-                        <div class="desc">這是在 {args.duration} 年期間，每年定期儲蓄 NT$ {args.savings:,.0f} 元（總投入 NT$ {args.savings * args.duration:,.0f} 元），以 {args.rate:.1f}% 年複合成長率所滾存出來的最終金額。複利效應創造了顯著的財富增值！</div>
+                        <div class="desc">這是在 {args.duration} 年期間，期初本金 NT$ {args.principal:,.0f} 元加上每年定期儲蓄 NT$ {args.savings:,.0f} 元（總投入本金 NT$ {args.principal + args.savings * args.duration:,.0f} 元），以 {args.rate:.1f}% 年複合成長率所滾存出來的最終金額。</div>
                     </div>
                 </div>
                 <div class="slide-img-container">

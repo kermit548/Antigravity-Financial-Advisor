@@ -1,5 +1,11 @@
-# Ignore all generated outputs
+# Ignore all generated outputs and scratch files
 output/
+scratch/
+_workspace/
+scratch_*
+output_*
+*client_profile.json
+scripts/latest_financial_summary.txt
 
 # Python cache files
 __pycache__/
