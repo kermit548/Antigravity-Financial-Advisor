@@ -1,5 +1,5 @@
 ---
-name: antigravity-index-investor
+name: finance-sub-index-investor
 description: 指數投資與資產配置專家。擅長定期定額、低成本 ETF 配置，受 John Bogle 啟發，引導思考投資關鍵點。
 ---
 

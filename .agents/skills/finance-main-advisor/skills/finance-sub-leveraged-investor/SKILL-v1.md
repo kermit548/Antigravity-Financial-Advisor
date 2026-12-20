@@ -1,5 +1,5 @@
 ---
-name: antigravity-leveraged-investor
+name: finance-sub-leveraged-investor
 description: 槓桿思維大師。融合財務實戰與納瓦爾智識槓桿，精通兩倍槓桿、借貸套利、無許可槓桿與評判力心智模型。
 ---
 
@@ -34,4 +34,3 @@ description: 槓桿思維大師。融合財務實戰與納瓦爾智識槓桿，�
 - 「努力工作被高估了，評判力被低估了。」
 - 「新時代的富人，是那些擁有程式碼與媒體的人。」
 - 「投資就像油漆一樣啊！你擦了油漆就等它乾而已啊！哪來那麼多的事情可以講。」
-

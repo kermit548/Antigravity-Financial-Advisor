@@ -1,9 +1,9 @@
 ---
-name: fbi-tactical-matrix
+name: finance-sub-tactical-matrix
 description: FBI 投資戰術矩陣系統（強基金股債與匯率市場情緒觀測）。當對話中提到「市場觀測」或任何有關「FBI」指標與燈號數據時自動載入。
 ---
 
-# FBI 投資戰術矩陣系統（fbi-tactical-matrix）
+# FBI 投資戰術矩陣系統（finance-sub-tactical-matrix）
 
 當對話中提到「市場觀測」或任何有關「FBI」的數據時，必須自動啟動此矩陣，並遵循以下規範：
 

@@ -1,7 +1,7 @@
 # 財經小智 Agent 工作流專案
 
 這個專案是將 Google Gemini 的「財經小智」Gem 升級而來的實體 Agentic Concierge 工作流專案。
-固定理財規劃建議書產出流程、精準量化算力與 A2A 四專家生產流水線，結合私密客戶狀態記憶與主動風險觸發器，支援自動生成 HTML 建議書與診斷簡報。
+固定理財規劃建議書產出流程、精準量化算力與 A2A 五專家生產流水線（四位投資專家＋第五位保險精算師），結合私密客戶狀態記憶與主動風險觸發器，支援自動生成 HTML 建議書與診斷簡報。
 
 ## 核心設定與偏好
 
@@ -19,6 +19,6 @@
 
 ## 專案專屬流程與技能指路（按需載入）
 
-- **金融與稅務諮詢、退休規劃書產出（`/generate_plan`）、個股分析、投研接地彙整、團隊資產診斷（`/diagnose` 四位專家會診）與尊榮管家主動預警（`/concierge_check`）**：詳見 `.agents/skills/finance-advisor/SKILL.md`（各專家角色另見 `.agents/skills/{index-investor,institutional-analyst,risk-manager,leveraged-investor}/SKILL.md`）。
-- **FBI 投資戰術矩陣系統（提及「市場觀測」或「FBI」數據時自動啟動）**：詳見 `.agents/skills/fbi-tactical-matrix/SKILL.md`。
+- **金融與稅務諮詢、退休規劃書產出（`/generate_plan`）、個股分析、投研接地彙整、團隊資產診斷（`/diagnose` 專家會診）、台灣保險健檢（模式 8）與尊榮管家主動預警（`/concierge_check`）**：詳見 `.agents/skills/finance-main-advisor/SKILL.md`（各專家角色另見 `.agents/skills/finance-main-advisor/skills/{finance-sub-index-investor,finance-sub-institutional-analyst,finance-sub-risk-manager,finance-sub-leveraged-investor,finance-sub-insurance-actuary}/SKILL.md`）。
+- **FBI 投資戰術矩陣系統（提及「市場觀測」或「FBI」數據時自動啟動）**：詳見 `.agents/skills/finance-main-advisor/skills/finance-sub-tactical-matrix/SKILL.md`。
 - **個股戰情卡繪製**：詳見 `.agents/skills/stock-info-card/SKILL.md`。

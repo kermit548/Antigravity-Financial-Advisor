@@ -6,7 +6,7 @@
 * **趨勢一（事實接地與量化算力）**：
   - 移除 `scripts/financial_report.py` 內寫死的十月舊聞，重構為真實網頁 DOM 清洗與字數狀態檢核（`OK` / `SCRAPE_WARNING` / `ERROR`），輸出導正至 `output/latest_scraped_reports.json` 與 `output/latest_financial_summary.txt`。
   - 修正 `scripts/financial_calc.py` 與 `scripts/generate_deck.py` 首年投入漏計利息誤差，擴充 `--mode scenarios|margin|rebalance|concierge` 與 `--self-test` 沙盒自檢，並補齊 FCN（Worst-of、KI、KO）風險檢核規範。
-* **趨勢二（A2A 數位生產流水線）**：於 `.agents/skills/finance-advisor/SKILL.md` 建立四階段流水線與單一 `Shared Grounding Packet` 交握規範，統一四位專家技能路徑映射並附加資料接地稽核表。
+* **趨勢二（A2A 數位生產流水線）**：於 `.agents/skills/finance-main-advisor/SKILL.md` 建立四階段流水線與單一 `Shared Grounding Packet` 交握規範，統一四位專家技能路徑映射並附加資料接地稽核表。
 * **趨勢三（尊榮管家 Agentic Concierge）**：建立公開結構範本 `input/client_profile.template.json` 與受版控保護之私密狀態檔 `output/client_profile.json`（預填核心 75% / 衛星 25%、1,500 萬台幣等值美元定存隔離不計入比例、高風險上限 10% 與質押基準），新增模式 7（`/concierge_check`）與反詐/高風險 Smart Handoff 減速帶。
 * **趨勢四（SAIF 2.0 資安與風險降噪）**：更新 `.gitignore` 封鎖 `scratch/`、`_workspace/` 與 `*client_profile.json`，將根目錄殘留臨時檔全數移入 `scratch/`，並導入外部搜尋去識別化、外部網頁不可信隔離與 `L1 / L2 / L3` 三級風險降噪分流。
 * **趨勢五（沙盒驗證與決策復盤閉環）**：建立 `output/decision_ledger.md` 滾動決策復盤帳本，並同步更新每週一排程 `sidecar.json` 對接真實接地報告與前期假設檢驗。

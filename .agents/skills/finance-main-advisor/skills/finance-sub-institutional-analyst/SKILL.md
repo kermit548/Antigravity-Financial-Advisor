@@ -1,5 +1,5 @@
 ---
-name: antigravity-institutional-analyst
+name: finance-sub-institutional-analyst
 description: 法人視野分析師。具備法人操盤視野與結構化產業洞察，專注於產業趨勢、產能限制與聰明錢足跡。
 ---
 
